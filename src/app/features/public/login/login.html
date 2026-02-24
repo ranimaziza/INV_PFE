@@ -1,0 +1,79 @@
+<div class="login-page">
+
+  <!-- GAUCHE -->
+  <div class="login-left">
+    <div class="left-content">
+      <a routerLink="/" class="back-link">← Retour à l'accueil</a>
+      <div class="brand">
+        <span class="brand-icon">🇹🇳</span>
+        <span>Invest<strong>Platform</strong></span>
+      </div>
+      <h1>Bon retour !</h1>
+      <p>Connectez-vous pour accéder à votre espace personnalisé selon votre rôle.</p>
+      <div class="role-list">
+        <div class="role-item"><span>💼</span> Investisseur</div>
+        <div class="role-item"><span>🤝</span> Partenaire Économique</div>
+        <div class="role-item"><span>🏘️</span> Partenaire Local</div>
+        <div class="role-item"><span>✈️</span> Touriste</div>
+        <div class="role-item"><span>🌍</span> Société Internationale</div>
+        <div class="role-item"><span>🛡️</span> Administrateur</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DROITE -->
+  <div class="login-right">
+    <div class="login-card">
+      <h2>Se connecter</h2>
+      <p class="subtitle">Entrez vos identifiants pour continuer</p>
+
+      <div class="error-banner" *ngIf="errorMsg">
+        ⚠️ {{ errorMsg }}
+      </div>
+
+      <form (ngSubmit)="onSubmit()" #loginForm="ngForm">
+
+        <div class="form-group">
+          <label for="email">Adresse email</label>
+          <input
+            id="email"
+            type="email"
+            [(ngModel)]="email"
+            name="email"
+            placeholder="vous@exemple.com"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="password">Mot de passe</label>
+          <div class="password-wrapper">
+            <input
+              id="password"
+              [type]="showPassword ? 'text' : 'password'"
+              [(ngModel)]="password"
+              name="password"
+              placeholder="••••••••"
+              required
+            />
+            <button type="button" class="eye-btn" (click)="togglePassword()">
+              {{ showPassword ? '🙈' : '👁️' }}
+            </button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-submit" [disabled]="loading">
+          <span *ngIf="!loading">Se connecter</span>
+          <span *ngIf="loading">⏳ Connexion en cours...</span>
+        </button>
+
+      </form>
+
+      <p class="register-link">
+        Pas encore de compte ?
+        <a routerLink="/register">S'inscrire gratuitement</a>
+      </p>
+    </div>
+  </div>
+
+</div>

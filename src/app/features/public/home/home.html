@@ -1,0 +1,79 @@
+<div class="home-page">
+
+  <!-- NAVBAR PUBLIC -->
+  <nav class="public-nav">
+    <div class="nav-brand">
+      <span class="brand-icon">🇹🇳</span>
+      <span class="brand-name">Invest<strong>Platform</strong></span>
+    </div>
+    <div class="nav-actions">
+      <a routerLink="/login" class="btn-outline">Se connecter</a>
+      <a routerLink="/register" class="btn-primary">S'inscrire</a>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">🌟 Plateforme officielle d'investissement</div>
+      <h1>Investissez en<br><span class="highlight">Tunisie</span></h1>
+      <p class="hero-desc">
+        La plateforme qui connecte investisseurs, partenaires locaux,
+        sociétés internationales et touristes pour un développement économique durable.
+      </p>
+      <div class="hero-cta">
+        <a routerLink="/register" class="btn-hero-primary">Commencer maintenant →</a>
+        <a routerLink="/login" class="btn-hero-secondary">J'ai déjà un compte</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><strong>500+</strong><span>Projets actifs</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><strong>1200+</strong><span>Partenaires</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><strong>24</strong><span>Gouvernorats</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="map-shape">
+        <div class="pulse-dot" style="top:30%; left:45%"></div>
+        <div class="pulse-dot" style="top:55%; left:30%"></div>
+        <div class="pulse-dot" style="top:65%; left:60%"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROLES SECTION -->
+  <section class="roles-section">
+    <div class="section-header">
+      <h2>Rejoignez selon votre profil</h2>
+      <p>Chaque rôle donne accès à un espace personnalisé adapté à vos besoins</p>
+    </div>
+    <div class="roles-grid">
+      <a *ngFor="let role of roles"
+         routerLink="/register"
+         class="role-card"
+         [style.--card-color]="role.color">
+        <div class="role-icon">{{ role.icon }}</div>
+        <h3>{{ role.label }}</h3>
+        <p>{{ role.description }}</p>
+        <span class="role-arrow">→</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- CTA SECTION -->
+  <section class="cta-section">
+    <h2>Prêt à commencer ?</h2>
+    <p>Créez votre compte en moins de 2 minutes</p>
+    <div class="cta-actions">
+      <a routerLink="/register" class="btn-primary large">Créer un compte</a>
+      <a routerLink="/login" class="btn-outline large">Se connecter</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="public-footer">
+    <p>© 2025 InvestPlatform Tunisia · Tous droits réservés</p>
+  </footer>
+
+</div>
